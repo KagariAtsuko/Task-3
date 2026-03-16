@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="weather">
+      <header class="weather__header">
+        <div>
+          <h1 id="location">Loading location...</h1>
+          <p class="subtitle" id="subtitle">Loading conditions...</p>
+        </div>
+      </header>
+
+      <section class="current">
+        <div class="current__left">
+          <div class="icon-wrap" id="current-icon"></div>
+          <div class="temp">
+            <span class="temp__value" id="temp-value">--</span>
+            <span class="temp__unit" id="temp-unit">°F</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div>Precipitation: <strong id="precip">--</strong></div>
+          <div>Humidity: <strong id="humidity">--</strong></div>
+          <div>Wind: <strong id="wind">--</strong></div>
+          <div>UV Index: <strong id="uv">--</strong></div>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-metric="temp">
+          <span class="tab__icon">🌡️</span>
+          Temperature
+        </button>
+        <button class="tab" data-metric="precip">
+          <span class="tab__icon">🌧️</span>
+          Precipitation
+        </button>
+        <button class="tab" data-metric="wind">
+          <span class="tab__icon">🌬️</span>
+          Wind
+        </button>
+        <button class="tab" data-metric="air">
+          <span class="tab__icon">🌫️</span>
+          Air Quality
+        </button>
+        <button class="tab" data-metric="uv">
+          <span class="tab__icon">🔆</span>
+          UV Index
+        </button>
+        <button class="tab" data-metric="sun">
+          <span class="tab__icon">🌅</span>
+          Sunset and Sunrise
+        </button>
+      </nav>
+
+      <section class="card hourly">
+        <div class="hourly__row" id="hourly-row"></div>
+      </section>
+
+      <section class="weekly" id="weekly"></section>
+      <p class="error" id="error" hidden>Unable to load weather data. Please check the API key and connection.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
